@@ -1,0 +1,16 @@
+{
+  "skill": "API Integration",
+  "name": "shopify-order-webhook-skill",
+  "title": "Shopify Order Processing Dashboard with Webhook Integration",
+  "description": "A complete order management system that integrates with Shopify via webhooks to automatically process orders and display real-time analytics. Demonstrates secure API authentication, webhook handling, and database management that clients need for e-commerce automation.",
+  "tech_stack": [
+    "Node.js",
+    "Express",
+    "SQLite",
+    "HTML/CSS",
+    "Chart.js",
+    "Webhook Processing"
+  ],
+  "built_at": "2026-03-11T14:48:50.140782",
+  "built_by": "portfolio-agent"
+}

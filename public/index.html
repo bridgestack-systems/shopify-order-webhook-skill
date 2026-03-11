@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Order Webhook — Admin Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <span class="logo-title">ShopSync</span>
+          <span class="logo-sub">Webhook Integration</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="status-dot" id="status-dot"></span>
+        <span class="status-text" id="status-text">Connecting…</span>
+        <span class="last-updated" id="last-updated"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Stats Cards -->
+    <section class="stats-grid" id="stats-grid">
+      <div class="stat-card" id="card-total-orders">
+        <div class="stat-icon stat-icon--blue">📦</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-total-orders">—</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+      </div>
+      <div class="stat-card" id="card-revenue">
+        <div class="stat-icon stat-icon--green">💵</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-revenue">—</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+      <div class="stat-card" id="card-processing">
+        <div class="stat-icon stat-icon--yellow">⏳</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-processing">—</div>
+          <div class="stat-label">Processing</div>
+        </div>
+      </div>
+      <div class="stat-card" id="card-completed">
+        <div class="stat-icon stat-icon--teal">✅</div>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-completed">—</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart-section">
+      <div class="section-header">
+        <h2 class="section-title">Orders Over Time <span class="badge">Last 30 days</span></h2>
+        <button class="btn btn-secondary" id="btn-refresh">↻ Refresh</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="orders-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Test Webhook Panel -->
+    <section class="webhook-panel">
+      <div class="section-header">
+        <h2 class="section-title">Send Test Webhook</h2>
+        <span class="hint">Simulates a Shopify order/created event</span>
+      </div>
+      <div class="webhook-body">
+        <div class="webhook-controls">
+          <button class="btn btn-primary" id="btn-send-single">Send Single Order</button>
+          <button class="btn btn-accent" id="btn-send-batch">Send 10 Test Orders</button>
+          <button class="btn btn-danger" id="btn-send-invalid">Send Invalid Payload</button>
+        </div>
+        <div class="webhook-log" id="webhook-log">
+          <div class="log-placeholder">Webhook responses will appear here…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Orders Table -->
+    <section class="orders-section">
+      <div class="section-header">
+        <h2 class="section-title">Recent Orders</h2>
+        <div class="filter-group">
+          <button class="filter-btn active" data-status="">All</button>
+          <button class="filter-btn" data-status="processing">Processing</button>
+          <button class="filter-btn" data-status="completed">Completed</button>
+          <button class="filter-btn" data-status="failed">Failed</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr class="loading-row">
+              <td colspan="6">
+                <div class="loading-spinner"></div>
+                Loading orders…
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+  </main>
+
+  <!-- ── Toast ──────────────────────────────────────────────────────────── -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+orders.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
